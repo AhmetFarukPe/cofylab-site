@@ -329,6 +329,12 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .skel{height:480px;border-radius:32px;border:1px solid var(--line);background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.04) 70%) 0 0/300% 100%;animation:sk 1.6s linear infinite}
 @keyframes sk{from{background-position:120% 0}to{background-position:-20% 0}}
 .community .acts{margin-top:32px}
+.report{margin-top:28px;color:var(--muted);font-size:15px}
+.report a{display:inline-block;padding-block:4px;color:var(--gold);text-underline-offset:3px}
+.community .report{text-align:center}
+#sheet .report{margin-top:0}
+.lost{min-height:100svh;display:grid;align-content:center;justify-items:center;gap:20px;padding:40px 24px;text-align:center}
+.lost p{color:var(--muted);max-width:40ch}
 
 /* Brewers */
 .bgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);border-radius:32px;overflow:hidden}

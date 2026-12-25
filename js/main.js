@@ -48,7 +48,8 @@
       ${d.params.length ? `<div class="nums">${d.params.map(([k, v]) => `<div><span>${esc(k.toLowerCase())}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       ${d.steps.length ? `<div><h3>Steps</h3><ol class="steps">${d.steps.map((s) => `<li><b>${esc(s.t)}</b>${s.d ? `<p>${esc(s.d)}</p>` : ''}${s.s ? `<time>${secs(s.s)}</time>` : ''}</li>`).join('')}</ol></div>` : ''}
       ${d.mistake ? `<p class="note">${esc(d.mistake)}</p>` : ''}
-      <div class="acts"><a class="btn gold" href="${APP}">Make it in the app</a></div>`;
+      <div class="acts"><a class="btn gold" href="${APP}">Make it in the app</a></div>
+      ${String(d.id).startsWith('community-') ? `<p class="report"><a href="mailto:ahmetfarukpe@gmail.com?subject=${encodeURIComponent(`Report a Community recipe: ${d.name} (${d.id})`)}">Report this recipe</a></p>` : ''}`;
     open(sheet); fillLater(sheetIn);
   };
 
@@ -132,7 +133,7 @@
       }
       const same = loaded && next.map((r) => r.id + r.likes + r.name).join() === recipes.map((r) => r.id + r.likes + r.name).join();
       recipes = next; loaded = Date.now(); live.className = 'live ok';
-      live.lastElementChild.textContent = next.length ? `Live, ${next.length === 60 ? 'the newest 60 recipes' : `${next.length} ${next.length === 1 ? 'recipe' : 'recipes'} so far`}` : 'Live, and waiting for its first recipe';
+      live.lastElementChild.textContent = next.length ? next.length === 60 ? 'Live, the newest 60 recipes' : next.length < 10 ? 'Live from the app' : `Live, ${next.length} recipes so far` : 'Live, and waiting for its first recipe';
       if (!same) paint();
     } catch {
       if (!recipes.length) {
