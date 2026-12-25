@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="62 96 207 160"><defs><clipPath id="nflatwhiteoat"><path d="M70 141 L230 141 C230 194 205 244 173 248 L127 248 C95 244 70 194 70 141 Z"/></clipPath>
+<linearGradient id="foflatwhiteoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece0c4"/><stop offset="1" stop-color="#d6c09a"/></linearGradient>
+<linearGradient id="mkflatwhiteoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3966a"/><stop offset="1" stop-color="#a77b50"/></linearGradient>
+<linearGradient id="esflatwhiteoat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d3020"/><stop offset="1" stop-color="#2c1a0f"/></linearGradient></defs>
+<path d="M80 152C80 184 94 214 116 234" stroke="rgba(255,255,255,.2)" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M66 140 L234 140 C234 196 208 248 174 252 L126 252 C92 248 66 196 66 140 Z" fill="none" stroke="#c9c8cb" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M66 140L234 140" stroke="#d8d7da" stroke-width="3.4" stroke-linecap="round"/>
+<g transform="translate(150 134) scale(1.7) translate(-150 -134)"><path d="M141 132C137 126 145 120 141 113" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M150 132C146 126 154 120 150 113" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M159 132C155 126 163 120 159 113" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round" fill="none"/></g></svg>

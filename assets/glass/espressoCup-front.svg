@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="336" viewBox="94 131 140 118"><defs><clipPath id="piqsingle"><path d="M102 163 L198 163 C198 210 185 241 150 242 C115 241 102 210 102 163 Z"/></clipPath>
+<linearGradient id="crqsingle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c99358"/><stop offset="1" stop-color="#a8713c"/></linearGradient>
+<linearGradient id="bdqsingle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56301a"/><stop offset="1" stop-color="#40230f"/></linearGradient>
+<linearGradient id="htqsingle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c170a"/><stop offset="1" stop-color="#1a0d05"/></linearGradient></defs>
+<path d="M112 174C112 202 120 224 136 236" stroke="rgba(255,255,255,.2)" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M98 162 L202 162 C202 212 188 244 150 246 C112 244 98 212 98 162 Z" fill="none" stroke="#c9c8cb" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M98 162L202 162" stroke="#d8d7da" stroke-width="3.4" stroke-linecap="round"/>
+<path style="animation-delay:0.0s" d="M141 154C137 148 145 142 141 135" stroke="rgba(255,255,255,.45)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path style="animation-delay:-1.1s" d="M150 154C146 148 154 142 150 135" stroke="rgba(255,255,255,.45)" stroke-width="2.6" stroke-linecap="round" fill="none"/><path style="animation-delay:-2.2s" d="M159 154C155 148 163 142 159 135" stroke="rgba(255,255,255,.45)" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>

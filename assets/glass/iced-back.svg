@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="496" viewBox="96 34 108 236"><defs><clipPath id="nficedlatte"><path d="M104.0 97 L196.0 97 L189.7 244 Q189.7 248 185.7 248 L114.3 248 Q110.3 248 110.3 244 Z"/></clipPath><clipPath id="oficedlatte"><path d="M100.0 96 L200.0 96 L193.2 260 Q193.0 266 187.0 266 L113.0 266 Q107.0 266 106.8 260 Z"/></clipPath><clipPath id="aficedlatte"><rect x="0" y="0" width="300" height="97"/></clipPath>
+<linearGradient id="cbficedlatte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3c1c"/><stop offset="1" stop-color="#3b200d"/></linearGradient>
+<linearGradient id="mkficedlatte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3cfae"/><stop offset="1" stop-color="#cdb08a"/></linearGradient>
+<linearGradient id="bsficedlatte" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(230,232,238)" stop-opacity=".34"/><stop offset=".5" stop-color="rgb(230,232,238)" stop-opacity=".26"/><stop offset="1" stop-color="rgb(244,244,250)" stop-opacity=".5"/></linearGradient></defs>
+<path d="M100.0 96 L200.0 96 L193.2 260 Q193.0 266 187.0 266 L113.0 266 Q107.0 266 106.8 260 Z" fill="rgba(255,255,255,.05)"/>
+</svg>

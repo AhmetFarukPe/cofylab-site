@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rrmcylmjkddpmrxdxmgj.supabase.co; base-uri 'none'; form-action 'none'">
+<title>CofyLab: dial in every shot, understand every cup</title>
+<meta name="description" content="CofyLab is the coffee app that shows you why a cup tastes the way it does, and what to change next. Guided brewing, a shot log, 25 recipes and real coffee science. Free on iPhone and iPad.">
+<meta name="theme-color" content="#050403">
+<meta name="color-scheme" content="dark">
+<meta name="apple-itunes-app" content="app-id=6844527074">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CofyLab">
+<meta property="og:title" content="Dial in every shot. Understand every cup.">
+<meta property="og:description" content="The coffee app that shows you why a cup tastes the way it does, and what to change next.">
+<link rel="canonical" href="https://cofylab.com/">
+<meta property="og:url" content="https://cofylab.com/">
+<meta property="og:image" content="https://cofylab.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/fonts/Manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Manrope-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script src="js/boot.js"></script>
+<script src="js/data.js" defer></script>
+<script src="js/glass.js" defer></script>
+<script src="js/hero.js" defer></script>
+<script src="js/pour.js" defer></script>
+<script src="js/story.js" defer></script>
+<script src="js/main.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"CofyLab","operatingSystem":"iOS, iPadOS","applicationCategory":"LifestyleApplication","description":"The coffee app that shows you why a cup tastes the way it does, and what to change next.","downloadUrl":"https://apps.apple.com/app/cofylab/id6844527074","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmet Faruk Pehlivan"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg class="defs" aria-hidden="true" width="0" height="0"><defs id="brewer-defs"></defs>
+  <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d6a6"/><stop offset="1" stop-color="#d08a3e"/></linearGradient></defs></svg>
+
+<header class="bar">
+  <a class="logo" href="#main" aria-label="CofyLab, back to the top" data-wordmark>CofyLab</a>
+  <nav aria-label="Main" id="nav">
+    <a href="#app">The app</a>
+    <a href="#pour-lab">Pour Lab</a>
+    <a href="#recipes">Recipes</a>
+    <a href="#community">Community</a>
+    <a href="#plus">Plus</a>
+  </nav>
+  <a class="btn gold small" href="https://apps.apple.com/app/cofylab/id6844527074">Get the app</a>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-label="CofyLab">
+  <canvas id="pour" aria-hidden="true"></canvas>
+  <div class="fallback" aria-hidden="true"></div>
+  <img class="bean b1" src="assets/bean-medium.webp" alt="" width="152" height="152" data-drift=".22">
+  <img class="bean b2" src="assets/bean-dark.webp" alt="" width="152" height="152" data-drift="-.18">
+  <img class="bean b3" src="assets/bean-light.webp" alt="" width="152" height="152" data-drift=".10">
+  <img class="bean b4" src="assets/bean-dark.webp" alt="" width="152" height="152" data-drift="-.42">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1><span class="ln"><i>Dial in</i></span> <span class="ln"><i>every shot.</i></span> <span class="ln"><i>Understand</i></span> <span class="ln"><i>every cup.</i></span></h1>
+      <p>CofyLab shows you why a coffee tastes the way it does, and the one thing to change next.</p>
+      <div class="acts">
+        <a class="btn gold" href="https://apps.apple.com/app/cofylab/id6844527074">Get it on the App Store</a>
+        <button class="btn glass" type="button" data-android>Join the Android beta</button>
+      </div>
+      <small>Free on iPhone and iPad. No ads, no tracking.</small>
+    </div>
+    <div class="glass-spot" aria-hidden="true">
+      <div class="layer-label l3"><span>foam</span><b>5 mm</b></div>
+      <div class="layer-label l2"><span>milk</span><b>40 g</b></div>
+      <div class="layer-label l1"><span>espresso</span><b>36 g</b></div>
+      <div class="stir-hint"><span class="mouse">Move across the glass to stir it</span><span class="touch">Swipe across the glass to stir it</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="app" aria-labelledby="story-h">
+  <h2 id="story-h" class="vh">One shot, start to finish</h2>
+  <div class="story-pin">
+    <div class="chapters">
+      <div class="big-read" aria-hidden="true"><b data-big>41</b><span data-big-unit>s</span></div>
+      <div class="chapter-set">
+        <article class="on">
+          <h3>This one came out bitter.</h3>
+          <p>Say what you tasted and how it flowed. CofyLab finds the likely cause and gives you one thing to change. No AI, just coffee science written down as rules.</p>
+        </article>
+        <article>
+          <h3>The next one doesn’t.</h3>
+          <p>One step coarser, and the shot runs 28 seconds instead of 41. Home keeps the numbers that worked, right above the coffees on your shelf.</p>
+        </article>
+        <article>
+          <h3>Filter today? Pour along.</h3>
+          <p>A live timer for V60, Chemex, AeroPress and French press. It shows how much to pour and how fast, and keeps going while the screen is off.</p>
+        </article>
+        <article>
+          <h3>Or turn it into a cortado.</h3>
+          <p>Every drink is built layer by layer in the glass it belongs in, with its story, its numbers and the mistake most people make.</p>
+        </article>
+      </div>
+      <div class="story-steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="phone-stage" aria-hidden="true">
+      <div class="phone"><div class="screens">
+        <div class="status"><b>9:41</b><i></i><svg viewBox="0 0 46 12" width="46" height="12" fill="#fff"><rect y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" width="3" height="11" rx="1"/><rect x="22.5" y=".5" width="20" height="10.5" rx="3.2" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="24" y="2" width="15" height="7.5" rx="1.9"/><rect x="43.6" y="4" width="1.6" height="3.6" rx=".8" opacity=".5"/></svg></div>
+
+        <div class="scr s-diag">
+          <div class="roll">
+            <p class="back">‹ <span>Diagnose</span></p>
+            <h4>Shot Diagnosis <em>PLUS</em></h4>
+            <p class="lb">1 · SHOT</p>
+            <div class="card trio">
+              <div><s>DOSE</s><b>18<u>g</u></b><q style="--a:50%;--w:22%;--m:61%"></q><small>16–20 g</small></div>
+              <div><s>YIELD</s><b><span data-d="yield">36</span><u>g</u></b><q data-d="ybar" style="--a:27%;--w:31%;--m:37%"></q><small>1:2.0</small></div>
+              <div data-d="time" class="off"><s>TIME</s><b><span data-d="sec">41</span><u>s</u></b><q data-d="tbar" style="--a:20%;--w:12%;--m:42%"></q><small>target 22–32</small></div>
+            </div>
+            <p class="lb">2 · TASTE · <span>pick all that apply</span></p>
+            <div class="chips"><div>Sour<small>sharp, salty</small></div><div class="sel" data-tap="0">Bitter<small>harsh, burnt</small></div><div>Watery<small>thin, hollow</small></div><div class="sel" data-tap="1">Dry finish<small>chalky, astringent</small></div></div>
+            <p class="lb">3 · FLOW · <span>what the stream looked like</span></p>
+            <div class="chips"><div class="sel" data-tap="2">Slow, thin<small>a mouse tail</small></div><div>Fast<small>gushes out</small></div><div>One-sided<small>one spout runs</small></div><div>Spurting<small>sprays out</small></div><div>Dripping<small>drops, no stream</small></div></div>
+            <p class="lb res">RESULT</p>
+            <div class="card result">
+              <p class="lb">DIAL-IN ASSISTANT · <span data-d="pct">83</span>% LIKELY</p>
+              <h5>Over-extraction</h5>
+              <p class="mono" data-d="c1">pores ↓ → resistance ↑ → flow ↓</p>
+              <p class="mono" data-d="c2">contact time ↑ → bitter compounds ↑</p>
+              <div class="dotscale" data-d="dscale" style="--m:89.3%"></div>
+              <div data-d="act"><strong>Grind 1 step coarser</strong><p>target: 22–32 s · ~36 g</p></div>
+            </div>
+          </div>
+          <div class="cta">Log shot &amp; pull the next one</div>
+          <i class="finger"></i>
+        </div>
+
+        <div class="scr s-home">
+          <p class="hi">Wednesday · Opening shift</p>
+          <h4>Good morning,<br>Maya</h4><i class="me">M</i>
+          <div class="card last">
+            <p class="lb">ESPRESSO</p><i class="plus-b"></i>
+            <div class="row"><h5>Ethiopia Guji</h5><span class="verdict" data-h="verdict">Balanced</span></div>
+            <p class="dim" data-h="when">Today · 07:00 · Light roast</p>
+            <div class="four"><div><s>DOSE</s><b>18<u>g</u></b></div><div><s>YIELD</s><b><span data-h="yield">36.5</span><u>g</u></b></div><div><s>TIME</s><b data-h="tcol"><span data-h="sec">28</span><u>s</u></b></div><div><s>RATIO</s><b>1:2</b></div></div>
+            <div class="dotscale" data-h="scale" style="--m:50%"></div>
+            <div class="ends"><span>sour</span><span>balanced</span><span>bitter</span></div>
+            <p class="say"><i>→</i> <span data-h="say">Keep this one. Same grind, same dose.</span></p>
+          </div>
+          <p class="lb shelf-l">ON YOUR SHELF <span>All coffees</span></p>
+          <div class="beans">
+            <div class="card"><img src="assets/bean-light.webp" alt="" width="152" height="152"><b>13<u>d</u></b><h6>Kenya Nyeri</h6><p style="color:#8fbf93">At its peak</p><q style="--v:.5;--c:#8fbf93"></q></div>
+            <div class="card"><img src="assets/bean-medium.webp" alt="" width="152" height="152"><b>5<u>d</u></b><h6>Huila Reserve</h6><p style="color:#d8c27a">Resting</p><q style="--v:.21;--c:#d8c27a"></q></div>
+            <div class="card"><img src="assets/bean-dark.webp" alt="" width="152" height="152"><b>38<u>d</u></b><h6>Sumatra</h6><p style="color:#e5574d">Drink soon</p><q style="--v:.9;--c:#e5574d"></q></div>
+          </div>
+          <p class="lb">FAVOURITES</p>
+          <div class="pills"><span class="sel">All</span><span>Mine</span><span>Espresso based</span><span>Milk</span></div>
+        </div>
+
+        <div class="scr s-brew">
+          <div class="top"><i class="sq"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></i><p class="lb">BREWING<br>V60 · PRO</p><i class="sq"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></i></div>
+          <div class="seg"><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="lb gold-t"><span data-b="step">STEP 2 / 5</span><span class="dim" data-b="span">0:45 → 1:15</span></p>
+          <h4 data-b="name">First pour</h4>
+          <p class="dim how" data-b="how">Slow circles from the center out. Stop at 150 g.</p>
+          <div class="ring">
+            <svg viewBox="0 0 200 200" fill="none" stroke-linecap="round"><circle cx="100" cy="100" r="96" stroke="#fff" stroke-opacity=".12" stroke-width="4.4"/><circle cx="100" cy="100" r="76" stroke="#fff" stroke-opacity=".08" stroke-width="13"/>
+              <g transform="rotate(-90 100 100)"><circle data-b="tarc" cx="100" cy="100" r="96" stroke="#f6d6a6" stroke-width="4.4" pathLength="1" stroke-dasharray=".35 1"/><circle data-b="garc" cx="100" cy="100" r="76" stroke="url(#gold)" stroke-width="13" pathLength="1" stroke-dasharray=".45 1"/></g>
+              <g data-b="knob"><circle cx="100" cy="4" r="7.5" fill="#fff" fill-opacity=".25"/><circle cx="100" cy="4" r="4.8" fill="#fff"/></g></svg>
+            <div><p class="lb">IN THE BREWER</p><b><span data-b="g">112</span><u>g</u></b><p class="mono dim">of 250 g · <span data-b="left">138</span> to go</p></div>
+          </div>
+          <div class="card line"><div><p class="lb">POUR RATE</p><p class="dim" data-b="reach">Reach 150 g by 1:15</p></div><strong data-b="aim">Aim 3.5 g/s</strong></div>
+          <div class="card line"><div><p class="lb" data-b="nextat">UP NEXT · 1:15</p><h6 data-b="next">Second pour</h6></div><div class="in"><s>IN</s><b data-b="in">11s</b></div></div>
+          <div class="three"><div class="card"><s>STEP</s><b data-b="ts">0:19</b></div><div class="card"><s>KETTLE</s><b>93<u>°C</u></b></div><div class="card"><s>TOTAL</s><b data-b="tt">1:04</b></div></div>
+          <div class="bar-b"><i class="sq"><svg viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.6-3.7M4.4 1.8v2.7h2.7"/></svg></i><span>Pause</span><i class="sq"><svg viewBox="0 0 16 16"><path d="M4 4l5 4-5 4zM12 4v8"/></svg></i></div>
+        </div>
+
+        <div class="scr s-cup">
+          <div class="top"><i class="sq"><svg viewBox="0 0 16 16"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></i><p class="lb">ESPRESSO BASED</p><i class="sq mark"></i></div>
+          <div class="build"><div class="cup" data-cup></div><ul><li style="--k:#ede3d3">foam <span>~5 mm</span></li><li style="--k:#bfa384">milk <span>40 g · 60 °C</span></li><li style="--k:#3b2416">espresso <span>36 g</span></li></ul></div>
+          <h4>Cortado</h4><p class="from">Spain · cortar = to cut</p>
+          <div class="card tale"><p class="lb">THE STORY OF THE COFFEE</p><p>From the Spanish verb <strong>cortar</strong>, "to cut". No knife involved: warm milk cuts the intensity of the espresso.</p></div>
+          <div class="three six"><div class="card"><s>DOSE</s><b>18 g</b></div><div class="card"><s>YIELD</s><b>36 g</b></div><div class="card"><s>TIME</s><b>27 s</b></div><div class="card"><s>WATER</s><b>93 °C</b></div><div class="card"><s>MILK</s><b>60 °C</b></div><div class="card"><s>GLASS</s><b>Gibraltar</b></div></div>
+          <p class="lb ratio">RATIO ESPRESSO : MILK <b>1 : 1</b></p>
+          <div class="cta">Start Pro Recipe</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="lab band" id="pour-lab" aria-labelledby="lab-h">
+  <div class="lab-copy rise">
+    <h2 id="lab-h">Go on, pour.</h2>
+    <p>This is the Pour Lab, running on the same water model as the app. Hold to pour 250 g over 15 g of coffee and watch how long the bed takes to let it go.</p>
+    <div class="lab-rate">
+      <label for="rate">Pour rate <output id="rate-out" for="rate">5 g/s</output></label>
+      <input id="rate" type="range" min="2" max="10" step="1" value="5">
+    </div>
+    <div class="acts">
+      <button class="btn gold" id="hold" type="button"><span>Hold to pour</span></button>
+      <button class="btn glass" id="again" type="button">Start over</button>
+    </div>
+    <p id="lab-say" class="lab-say" aria-live="polite">Already bloomed with 45 g. The rest is yours.</p>
+  </div>
+  <div class="lab-rig glasspane rise">
+    <canvas id="v60" role="img" aria-label="Cutaway of a V60: water stands above the coffee bed and drains into the server"></canvas>
+    <dl class="read">
+      <div><dt>Time</dt><dd id="r-time">0:45</dd></div>
+      <div><dt>Poured</dt><dd><span id="r-in">45</span><small>g</small></dd></div>
+      <div><dt>In the server</dt><dd><span id="r-out">15</span><small>g</small></dd></div>
+      <div><dt>Outflow</dt><dd><span id="r-flow">0.0</span><small>g/s</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="taste" id="taste" aria-labelledby="taste-h" data-zone="balanced">
+  <div class="band">
+    <h2 id="taste-h" class="taste-word"><span aria-hidden="true">Balanced.</span><span class="vh">How did it taste?</span></h2>
+    <div class="scale">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <input id="taste-range" type="range" min="0" max="100" value="50" aria-label="From sour to bitter" aria-describedby="taste-fix">
+      <div class="scale-ends" aria-hidden="true"><span>sour</span><span>balanced</span><span>bitter</span></div>
+    </div>
+    <p id="taste-fix" class="taste-fix" aria-live="polite">Keep this one. Same grind, same dose.</p>
+  </div>
+</section>
+
+<section class="recipes" id="recipes" aria-labelledby="rec-h">
+  <div class="band head rise">
+    <h2 id="rec-h">25 recipes, poured to scale.</h2>
+    <p>Each layer is drawn at its real share of the glass. Open one for the numbers and the steps.</p>
+  </div>
+  <div class="rail" id="shelf" tabindex="0" role="group" aria-label="CofyLab recipes"></div>
+</section>
+
+<section class="community band" id="community" aria-labelledby="com-h">
+  <div class="head rise">
+    <h2 id="com-h">Fresh from the Community.</h2>
+    <p>Built in the app by people who love coffee, loaded here live.</p>
+    <p class="live" id="live" role="status"><i></i><span>Loading recipes</span></p>
+  </div>
+  <div class="com-grid" id="feed"></div>
+  <div class="acts center"><button class="btn glass" id="more" type="button" hidden>Show more recipes</button></div>
+</section>
+
+<section class="brewers band" id="brewers" aria-labelledby="bre-h">
+  <div class="head rise">
+    <h2 id="bre-h">Whatever you brew with.</h2>
+    <p>Twelve brewers, each with its story and a good place to start. The four marked guides are free, here and in the app.</p>
+  </div>
+  <div class="bgrid" id="bgrid"></div>
+</section>
+
+<section class="science band" id="science" aria-labelledby="sci-h">
+  <div class="head rise">
+    <h2 id="sci-h">Fourteen free lessons.</h2>
+    <p>Mechanism, result, taste, and what to try. Each one ends with a quick check, so try one.</p>
+  </div>
+  <div class="sci">
+    <div class="sci-list" id="lessons" role="group" aria-label="Lessons"></div>
+    <article class="sci-card glasspane" id="lesson" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="plus band" id="plus" aria-labelledby="plus-h">
+  <div class="plus-copy rise">
+    <h2 id="plus-h">Free to use. Plus when you want more.</h2>
+    <p>CofyLab Plus is $4.99 a month in the US, with a <span style="white-space:nowrap">7-day</span> free trial. A yearly plan is available in most other countries. Prices vary by region, so see the app for yours.</p>
+    <a class="btn gold" href="https://apps.apple.com/app/cofylab/id6844527074">Start free</a>
+  </div>
+  <div class="glasspane tablewrap rise">
+    <table>
+      <thead><tr><th scope="col">What you get</th><th scope="col">Free</th><th scope="col">Plus</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Brewers and their stories</th><td>All 12</td><td>All 12</td></tr>
+        <tr><th scope="row">Pro recipes and lessons</th><td>All</td><td>All</td></tr>
+        <tr><th scope="row">Brew guides</th><td>4</td><td>12</td></tr>
+        <tr><th scope="row">Pour Lab</th><td>First experiment</td><td>All</td></tr>
+        <tr><th scope="row">Shot log</th><td>10</td><td>No limit</td></tr>
+        <tr><th scope="row">Bean journal</th><td>3</td><td>No limit</td></tr>
+        <tr><th scope="row">Your collection</th><td>30</td><td>No limit</td></tr>
+        <tr><th scope="row">Your own recipes</th><td>5</td><td>No limit</td></tr>
+        <tr><th scope="row">Publishing to the Community</th><td>3 a month</td><td>No limit</td></tr>
+        <tr><th scope="row">Shot Diagnosis and next-shot fix</th><td class="no">Not included</td><td>Yes</td></tr>
+        <tr><th scope="row">Puck Simulator</th><td class="no">Not included</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="faq band" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h" class="rise">Good questions.</h2>
+  <div>
+    <details><summary>Does CofyLab use AI?</summary><p>No. Shot Diagnosis and the next-shot fix are rules built from coffee science. They link your dose, yield, time, flow and taste to what is happening in the puck, and give you one change to make.</p></details>
+    <details><summary>Is there an Android version?</summary><p>Yes, in beta. Join the CofyLab Google Group first, then opt in on Google Play with the same Google account. <button class="link" type="button" data-android>See the two steps</button></p></details>
+    <details><summary>Do I have to join the Community?</summary><p>No. Guides, lessons, timers and your log all work on their own. If you do take part, an anonymous mode hides your name.</p></details>
+    <details><summary>What happens to my data?</summary><p>Your shot log, coffees and settings stay on your phone. There are no ads and no tracking. The <a href="https://ahmetfarukpe.github.io/brewlab-legal/privacy.html">Privacy Policy</a> has the details.</p></details>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <div class="end-mark" data-endmark aria-hidden="true"></div>
+  <h2 id="end-h">Your next cup starts here.</h2>
+  <div class="acts center">
+    <a class="btn gold" href="https://apps.apple.com/app/cofylab/id6844527074">Get it on the App Store</a>
+    <button class="btn glass" type="button" data-android>Join the Android beta</button>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <span>© 2026 CofyLab</span>
+  <nav aria-label="Legal and contact">
+    <a href="https://ahmetfarukpe.github.io/brewlab-legal/privacy.html">Privacy</a>
+    <a href="https://ahmetfarukpe.github.io/brewlab-legal/terms.html">Terms</a>
+    <a href="https://ahmetfarukpe.github.io/brewlab-legal/community.html">Community guidelines</a>
+    <a href="https://ahmetfarukpe.github.io/brewlab-legal/delete-account.html">Delete account</a>
+    <a href="mailto:ahmetfarukpe@gmail.com">Contact</a>
+  </nav>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sheet-h"><button class="x" type="button" aria-label="Close">×</button><div id="sheet-in"></div></dialog>
+
+<dialog id="android" aria-labelledby="and-h">
+  <button class="x" type="button" aria-label="Close">×</button>
+  <h2 id="and-h">Two steps to the Android beta</h2>
+  <p>Use the same Google account for both.</p>
+  <a class="step" href="https://groups.google.com/g/cofylab-beta" target="_blank" rel="noopener"><b>1</b><span>Join the Google Group<small>groups.google.com/g/cofylab-beta</small></span></a>
+  <a class="step" href="https://play.google.com/apps/testing/com.cofylab.app" target="_blank" rel="noopener"><b>2</b><span>Opt in on Google Play<small>play.google.com/apps/testing</small></span></a>
+</dialog>
+</body>
+</html>
