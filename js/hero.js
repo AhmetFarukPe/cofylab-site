@@ -7,7 +7,7 @@
   const hero = document.querySelector('.hero');
   const canvas = document.getElementById('pour');
   const labels = ['.l1', '.l2', '.l3'].map((q) => document.querySelector(q));
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = window.cofyStill;
 
   const VS = `#version 300 es
   in vec2 p; out vec2 v; void main(){ v = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;

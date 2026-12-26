@@ -22,7 +22,7 @@
     for (let i = 0; i <= 48; i++) {
       const y = s.floor - (s.floor - s.full) * i / 48 + (i ? .3 : -.3);
       let l = null, r = null;
-      for (let j = 0; j <= 200; j++) { const x = x0 + w * j / 200; if (pen.isPointInPath(path, x, y)) { l ??= x; r = x; } }
+      for (let j = 0; j <= 200; j++) { const x = x0 + w * j / 200; if (pen.isPointInPath(path, x, y)) { if (l === null) l = x; r = x; } }
       width.push(l === null ? 0 : r - l);
     }
     const c = [0];

@@ -4,7 +4,7 @@
  * The words and figures are the app's: diagnosis_engine.dart for this shot,
  * brew_plan.dart for the V60, the catalog for the cortado. */
 {
-  const story = document.getElementById('app'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const story = document.getElementById('app'), still = window.cofyStill;
   const all = (q, el = story) => [...el.querySelectorAll(q)], one = (q) => story.querySelector(q);
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, t) => a + (b - a) * t;
   const part = (k, a, b) => clamp((k - a) / (b - a)), soft = (x) => x * x * (3 - 2 * x);

@@ -5,7 +5,7 @@
   const canvas = document.getElementById('v60'), c = canvas.getContext('2d'), rig = canvas.closest('.lab-rig');
   const $ = (id) => document.getElementById(id);
   const hold = $('hold'), rate = $('rate'), say = $('lab-say');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = window.cofyStill;
 
   const advance = (s, q) => {
     if (s.done) return;

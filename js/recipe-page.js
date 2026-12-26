@@ -31,4 +31,5 @@
       `<p class="report">Something wrong with this recipe? <a href="mailto:${MAIL}?subject=${encodeURIComponent(`Report a Community recipe (${id})`)}">Report it</a></p>`);
   };
   load();
+  window.cofyReady = true;
 }

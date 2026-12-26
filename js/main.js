@@ -1,7 +1,7 @@
 {
   const $ = (id) => document.getElementById(id), all = (q, el = document) => [...el.querySelectorAll(q)];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = window.cofyStill;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const APP = 'https://apps.apple.com/app/cofylab/id6844527074';
 
@@ -192,7 +192,7 @@
   const tasteFrame = (now) => {
     traf = 0;
     // Drifts slowly along the scale until someone takes hold of it.
-    if (idle && seenTaste) { t0 ||= now; aim = 50 + 46 * Math.sin((now - t0) / 2600); range.value = aim; }
+    if (idle && seenTaste) { t0 = t0 || (now); aim = 50 + 46 * Math.sin((now - t0) / 2600); range.value = aim; }
     at += (aim - at) * (still ? 1 : .14);
     const z = ZONES.find(([to]) => at < to) ?? ZONES[4];
     tone = tone.map((v, i) => v + (HEX[z[2]][i] - v) * (still ? 1 : .1));
@@ -202,7 +202,7 @@
     drawTaste();
     if ((idle && seenTaste) || Math.abs(aim - at) > .05) traf = requestAnimationFrame(tasteFrame);
   };
-  const tasteWake = () => { traf ||= requestAnimationFrame(tasteFrame); };
+  const tasteWake = () => { traf = traf || (requestAnimationFrame(tasteFrame)); };
   range.addEventListener('input', () => { idle = false; $('taste-fix').setAttribute('aria-live', 'polite'); aim = +range.value; tasteWake(); });
   range.addEventListener('pointerdown', () => { idle = false; });
   new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); dots.width = dots.clientWidth * d; dots.height = dots.clientHeight * d; tasteWake(); }).observe(dots);
