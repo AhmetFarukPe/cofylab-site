@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "T28VW5RL6V.com.cofylab.app"
+        ],
+        "components": [
+          {
+            "/": "/d/*"
+          },
+          {
+            "/": "/r/*"
+          }
+        ]
+      }
+    ]
+  }
+}
