@@ -2,6 +2,8 @@
  * those of lib/core/widgets/glassware.dart and drink_glass.dart; the drink is
  * filled by volume, so a layer stands as high here as it does in the app. */
 {
+  // From this file's own address, so pages in folders find the glasses too.
+  const ART = new URL('../assets/glass/', document.currentScript.src).href;
   const SHAPES = {
     gibraltar: { box: [83, 124, 134, 146], floor: 236, full: 131, d: 'M86 128L91 176Q92 181 94.5 184L97.5 238L98 262Q98 266 102 266L198 266Q202 266 202 262L202.5 238L205.5 184Q208 181 209 176L214 128Z' },
     espressoCup: { box: [94, 131, 140, 118], floor: 246, full: 165, d: 'M98 162L202 162C202 212 188 244 150 246C112 244 98 212 98 162Z' },
@@ -46,7 +48,7 @@
       const all = layers.reduce((a, l) => a + l.f, 0), milk = layers.reduce((a, l) => a + (l.k === 'milk' || l.k === 'foam' ? l.f : 0), 0);
       const pic = `${drink.ice > 0 ? 'iced' : 'hot'}-${all && milk / all >= .2 ? 'latte' : 'black'}`;
       const size = type.ml >= 800 ? 100 : type.ml >= 600 ? 94 : 80;
-      return `<div class="vessel" style="--ar:224/210;--h:${size}%"><img src="assets/glass/server-${pic}.svg" alt=""></div>`;
+      return `<div class="vessel" style="--ar:224/210;--h:${size}%"><img src="${ART}server-${pic}.svg" alt=""></div>`;
     }
     const s = SHAPES[type.shape] ?? SHAPES.classic, id = `g${++n}-`, [bx, by, bw, bh] = s.box, classic = type.shape === 'classic';
     const span = s.floor - s.full, drop = bh + 20;
@@ -81,7 +83,7 @@
     const h = { classic: type.ml > 240 ? 96 : 84, iced: type.ml >= 500 ? 100 : 98, gibraltar: 74, espressoCup: 58, flatWhite: 68 }[type.shape];
     const wrap = `<div class="vessel" style="--ar:${bw}/${bh};--h:${h}%;--drop:${drop}px">`;
     return classic ? wrap + drinkSvg + '</div>'
-      : `${wrap}<img src="assets/glass/${type.shape}-back.svg" alt="">${drinkSvg}<img src="assets/glass/${type.shape}-front.svg" alt=""></div>`;
+      : `${wrap}<img src="${ART}${type.shape}-back.svg" alt="">${drinkSvg}<img src="${ART}${type.shape}-front.svg" alt=""></div>`;
   };
   window.mixTone = (drink) => hex((drink.layers.find((l) => l.k !== 'foam' && l.k !== 'crema' && l.k !== 'espresso') ?? drink.layers[0])?.c ?? '#c8935a');
 }

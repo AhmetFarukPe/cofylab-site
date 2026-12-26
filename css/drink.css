@@ -1,0 +1,43 @@
+/* One drink on its own page: the look of the card the app shares. */
+.solo{background:#0b0907}
+.solo .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;max-width:none}
+.solo .top .logo svg{height:26px}
+.solo main{padding-block:12px clamp(56px,8vw,110px);display:grid;gap:clamp(40px,6vw,72px)}
+.one{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:36px;overflow:hidden;background:#14110e;border:1px solid var(--line);box-shadow:0 50px 120px -40px hsl(var(--hs) 30%/.75)}
+.cover{height:clamp(420px,62vh,600px);display:flex;align-items:flex-end;justify-content:center;padding:44px 28px 68px;background:radial-gradient(95% 95% at 50% 37%,hsl(var(--hs) 50%),hsl(var(--hs) 27%))}
+.pour-in{height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.pour-in::before{content:"";position:absolute;bottom:-13px;width:46%;height:22px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(12px)}
+.pour-in .vessel .ly{animation:fill-up 1.3s var(--ease) calc(var(--i)*.18s + .15s) both}
+@keyframes fill-up{from{transform:translateY(var(--drop))}}
+.pour-in .vessel .cube{animation:drop-in .7s var(--pop) calc(.7s + var(--i)*.07s) both}
+@keyframes drop-in{from{translate:0 -60px;opacity:0}}
+.card{padding:clamp(28px,4.5vw,64px);display:grid;gap:16px;align-content:center;justify-items:start}
+.card h1{font-size:clamp(42px,5.6vw,76px);overflow-wrap:anywhere}
+.card .line{color:#f3d3a0;font-size:clamp(18px,1.7vw,22px);font-weight:500;overflow-wrap:anywhere}
+.card .facts{color:var(--muted);font-size:18px}
+.chips-in{list-style:none;margin:6px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.chips-in li{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 13px;border-radius:99px;background:rgba(255,255,255,.08);font-weight:500}
+.chips-in li::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--k);box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.rest{display:grid;gap:clamp(36px,5vw,60px);max-width:820px;width:100%;margin-inline:auto}
+.rest h2{font-size:clamp(27px,3vw,38px);margin-bottom:18px}
+.rest .tale{color:#d9d2c9;font-size:18px;white-space:pre-line;overflow-wrap:anywhere}
+.rest .tale b{color:var(--text)}
+.rest .note{overflow-wrap:anywhere}
+.rest .report{margin:0}
+.more-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.more-in a{padding:18px 20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.05);text-decoration:none;font-weight:700;transition:background .3s}
+.more-in a:hover{background:rgba(255,255,255,.1)}
+.more-in small{display:block;color:var(--muted);font-weight:400;font-size:15px}
+.wait{min-height:62svh;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
+.wait h1{font-size:clamp(34px,5vw,58px);max-width:16ch}
+.wait p{color:var(--muted);max-width:42ch}
+.wait img{width:84px;height:84px}
+@media (max-width:760px){
+  .solo main{padding-top:4px}
+  .one{grid-template-columns:minmax(0,1fr);border-radius:30px}
+  .cover{height:min(46svh,360px);padding:30px 22px 48px}
+  .card{padding:28px 24px 30px;gap:12px}
+  .card .acts{width:100%}
+  .card .btn{flex:1 1 200px}
+}
+@media (prefers-reduced-motion:reduce){.pour-in *{animation:none!important}}

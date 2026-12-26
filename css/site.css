@@ -107,6 +107,7 @@ h1 i{display:inline-block;font-style:normal}
 @keyframes up{from{transform:translateY(112%) rotate(4deg)}}
 .js .hero-copy>:not(h1){animation:in .9s .45s var(--ease) both}
 @keyframes in{from{opacity:0;transform:translateY(18px)}}
+@keyframes lift{from{transform:translateY(14px)}}
 
 /* The phone: one shot, from bitter to balanced, played by the scroll.
    The screens are drawn 320 wide and scaled by --s. Every value in the page is
@@ -501,7 +502,9 @@ dialog[open]::backdrop{animation:fade .4s}
   .hero-copy{padding-block:92px 0;gap:16px;align-self:start}
   h1{font-size:clamp(40px,12.6vw,64px)}
   h1 .ln{display:inline;overflow:visible}
-  .js h1 i{animation:in .9s var(--ease) both}
+  /* On a phone the words are readable from the first frame; only their place moves. */
+  .js h1 i{animation:lift .9s var(--ease) both}
+  .js .hero-copy>:not(h1){animation:lift .9s .1s var(--ease) both}
   .hero-copy small{font-size:14px}
   .hero .btn{min-height:50px;padding:0 20px;font-size:15px}
   .glass-spot{margin:8px 36px 44px 0}
