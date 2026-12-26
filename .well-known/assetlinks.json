@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cofylab.app",
+      "sha256_cert_fingerprints": [
+        "F7:B1:60:CE:AA:0F:DA:CC:3E:70:97:DA:AC:09:76:78:2E:8D:62:4F:67:5B:AE:AC:AC:4F:39:07:CD:8C:45:A3",
+        "A2:42:32:23:CD:40:19:79:78:05:6D:1A:B7:B2:94:99:D1:F4:CE:BF:14:C1:1F:4F:E1:33:3D:AE:9F:D6:9D:B0"
+      ]
+    }
+  }
+]
