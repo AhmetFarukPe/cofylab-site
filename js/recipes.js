@@ -78,5 +78,5 @@
 
   const { cofy, lab } = COFY.glyphs, draw = (g) => g.map((x) => `<path d="${x}"/>`).join('');
   const logo = `<svg viewBox="24.5 20.6 412.8 97.2" aria-hidden="true"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f6d6a6"/><stop offset="1" stop-color="#d08a3e"/></linearGradient></defs><g fill="#f6efe6">${draw(cofy)}</g><g fill="url(#gold)">${draw(lab)}</g></svg>`;
-  window.cofyRecipes = { get, recipe, secs, page, logo, esc };
+  window.cofyRecipes = { get, recipe, tone, secs, page, logo, esc };
 }
