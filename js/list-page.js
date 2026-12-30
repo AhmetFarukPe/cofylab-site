@@ -112,7 +112,7 @@
   };
 
   const say = (title, text, action) => {
-    main.innerHTML = '<div class="wait" role="status"><img src="../../assets/bean-medium.webp" alt=""><h1></h1><p></p></div>';
+    main.innerHTML = '<div class="wait" role="status"><img src="../../assets/bean-medium.webp?v=f8148f10" alt=""><h1></h1><p></p></div>';
     main.querySelector('h1').textContent = title;
     const p = main.querySelector('p'); if (text) p.textContent = text; else p.remove();
     main.firstElementChild.append(action);

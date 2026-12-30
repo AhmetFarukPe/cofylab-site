@@ -6,7 +6,7 @@
   const { get, recipe, page, logo } = window.cofyRecipes, main = document.getElementById('main');
   document.querySelector('.logo').innerHTML = logo;
   const say = (title, text, link) => {
-    main.innerHTML = '<div class="wait"><img src="../assets/bean-medium.webp" alt=""><h1></h1><p></p></div>';
+    main.innerHTML = '<div class="wait"><img src="../assets/bean-medium.webp?v=f8148f10" alt=""><h1></h1><p></p></div>';
     main.querySelector('h1').textContent = title; main.querySelector('p').textContent = text;
     main.firstElementChild.append(link);
   };
