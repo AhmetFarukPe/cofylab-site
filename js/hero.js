@@ -12,7 +12,12 @@
   const VS = `#version 300 es
   in vec2 p; out vec2 v; void main(){ v = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
   const HEAD = `#version 300 es
-  precision highp float; in vec2 v; out vec4 o;`;
+  precision highp float; precision highp sampler2D; in vec2 v; out vec4 o;
+  // Phone graphics chips differ where GLSL leaves the answer open: pow() of a
+  // negative number and smoothstep() with its edges swapped can both come out
+  // as "not a number", which shows as black specks. These two are exact.
+  float sq(float x){ return x*x; }
+  float ramp(float a, float b, float x){ float k = clamp((x-a)/(b-a),0.,1.); return k*k*(3.-2.*k); }`;
 
   // Velocity: moved by itself, pushed by the stream, the pointer and a slow
   // convection; still at the walls and above the surface.
@@ -33,7 +38,7 @@
     u += stir.zw*g(v-stir.xy, stirR);
     u += dt*.10*vec2(sin(v.y*7.+t*.31)*cos(v.x*5.-t*.23), .7*cos(v.x*6.3+t*.27)*sin(v.y*4.-t*.19));
     u *= 1. - .55*dt;
-    float wall = smoothstep(0.,.05,v.x)*smoothstep(1.,.95,v.x)*smoothstep(0.,.05,v.y)*smoothstep(level+.01,level-.03,v.y);
+    float wall = ramp(0.,.05,v.x)*ramp(1.,.95,v.x)*ramp(0.,.05,v.y)*ramp(level+.01,level-.03,v.y);
     o = vec4(clamp(u,-3.,3.)*wall,0.,1.);
   }`;
   const FS_DIV = HEAD + `
@@ -55,7 +60,7 @@
     float m = texture(uM, v - dt*texture(uV,v).xy).x;
     vec2 d = v-jet.xy;
     m += dt*milk*7.*exp(-dot(d,d)/(jet.w*jet.w*.8));
-    float want = .74*smoothstep(.12,.92,v.y/max(level,.01));
+    float want = .74*ramp(.12,.92,v.y/max(level,.01));
     m += (want-m)*settle*dt;
     o = vec4(clamp(m,0.,1.),0.,0.,1.);
   }`;
@@ -71,16 +76,16 @@
   float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*noise(p); p=p*2.03+17.1; a*=.5; } return s; }
   // Outer wall of a Gibraltar glass, by height.
   float R(float y){
-    float r = .272 + .022*smoothstep(0.,.42,y) + .044*smoothstep(.385,.475,y) + .046*clamp((y-.45)/.55,0.,1.);
+    float r = .272 + .022*ramp(0.,.42,y) + .044*ramp(.385,.475,y) + .046*clamp((y-.45)/.55,0.,1.);
     float c = clamp(1.-y/.035,0.,1.);
     return r - .026*(1.-sqrt(1.-c*c));
   }
   float glow(vec2 q, vec2 c, float s){ vec2 d=(q-c)/s; return exp(-dot(d,d)); }
   vec3 drink(float m){
-    vec3 c = mix(vec3(.082,.040,.020), vec3(.300,.140,.058), smoothstep(0.,.20,m));
-    c = mix(c, vec3(.560,.330,.170), smoothstep(.14,.44,m));
-    c = mix(c, vec3(.780,.595,.410), smoothstep(.40,.74,m));
-    return mix(c, vec3(.930,.845,.725), smoothstep(.72,1.,m));
+    vec3 c = mix(vec3(.082,.040,.020), vec3(.300,.140,.058), ramp(0.,.20,m));
+    c = mix(c, vec3(.560,.330,.170), ramp(.14,.44,m));
+    c = mix(c, vec3(.780,.595,.410), ramp(.40,.74,m));
+    return mix(c, vec3(.930,.845,.725), ramp(.72,1.,m));
   }
   void main(){
     vec2 px = v*res, q = v*vec2(res.x/res.y,1.);
@@ -99,10 +104,10 @@
 
     // Light pooled on the table, and the glass mirrored in it.
     vec3 warm = mix(vec3(.78,.40,.14), vec3(.86,.62,.38), mTop);
-    c += warm*.34*exp(-s.x*s.x/.16-pow((s.y+.035)/.055,2.));
-    c += warm*.10*exp(-s.x*s.x/.9-pow((s.y+.03)/.13,2.));
+    c += warm*.34*exp(-s.x*s.x/.16-sq((s.y+.035)/.055));
+    c += warm*.10*exp(-s.x*s.x/.9-sq((s.y+.03)/.13));
     if(s.y<0.){
-      float my=-s.y*1.04, k = smoothstep(R(my)+.02,R(my)-.05,ax)*exp(-my*6.5);
+      float my=-s.y*1.04, k = ramp(R(my)+.02,R(my)-.05,ax)*exp(-my*6.5);
       vec2 mu = vec2(.5+asin(clamp(s.x/R(my),-1.,1.))/PI*.96, clamp((my-B)/(1.-B),0.,1.));
       vec3 mc = my<B? vec3(.22,.13,.07) : (my<L? drink(texture(uM,mu).x) : vec3(.05));
       c = mix(c, mc*.62, k*.34);
@@ -112,16 +117,16 @@
     float sw = (.0105+.0012*sin(s.y*17.+t*19.+2.*sin(s.y*5.+t*3.))+.0009*sin(s.y*47.+t*37.))*mix(.8,1.,jetOn);
     float sx = jetX + .004*sin(t*2.3+s.y*3.);
     float sd = (s.x-sx)/sw;
-    float str = smoothstep(1.15,.85,abs(sd))*step(L,s.y)*jetOn;
-    if(asp<1.) str *= smoothstep(1.13,1.0,s.y); // on a phone the words stand right above
+    float str = ramp(1.15,.85,abs(sd))*step(L,s.y)*jetOn;
+    if(asp<1.) str *= ramp(1.13,1.0,s.y); // on a phone the words stand right above
     vec3 sc = mix(vec3(.30,.135,.050), vec3(.93,.86,.75), jetMilk);
-    sc *= .55+.75*sqrt(max(0.,1.-sd*sd)); sc += .45*exp(-pow((sd+.35)*4.,2.))*mix(vec3(1.,.72,.45),vec3(1.),jetMilk);
+    sc *= .55+.75*sqrt(max(0.,1.-sd*sd)); sc += .45*exp(-sq((sd+.35)*4.))*mix(vec3(1.,.72,.45),vec3(1.),jetMilk);
 
     float Ry = R(clamp(s.y,0.,1.));
-    float side = smoothstep(aa,-aa,ax-Ry)*step(0.,s.y)*step(s.y,1.);
+    float side = ramp(aa,-aa,ax-Ry)*step(0.,s.y)*step(s.y,1.);
     float r0 = R(.02), r1 = R(1.);
-    float under = step(s.y,0.)*smoothstep(1.03,.97,length(vec2(s.x/r0,s.y/(E*r0))));
-    float over = step(1.,s.y)*smoothstep(1.+aa*3.,1.-aa*3.,length(vec2(s.x/r1,(s.y-1.)/(E*r1))));
+    float under = step(s.y,0.)*ramp(1.03,.97,length(vec2(s.x/r0,s.y/(E*r0))));
+    float over = step(1.,s.y)*ramp(1.+aa*3.,1.-aa*3.,length(vec2(s.x/r1,(s.y-1.)/(E*r1))));
     float body = max(side,max(under,over));
 
     if(body>.001){
@@ -133,11 +138,11 @@
       // The far wall of the empty glass.
       g += vec3(.10,.085,.07)*(1.-nz)*.6;
 
-      float ri = Rh-.017, inn = smoothstep(aa,-aa,ax-ri);
+      float ri = Rh-.017, inn = ramp(aa,-aa,ax-ri);
       float rL = R(L)-.017;
       vec2 top = vec2(s.x/rL,(s.y-L)/(E*rL));
-      float surf = smoothstep(1.02,.99,length(top));
-      float liq = inn*step(h,L)*smoothstep(B-.004,B+.004,h);
+      float surf = ramp(1.02,.99,length(top));
+      float liq = inn*step(h,L)*ramp(B-.004,B+.004,h);
       if(liq>0. && surf<1.){
         float a = asin(clamp(s.x/ri,-1.,1.));
         vec2 uv = vec2(.5+a/PI*.97, (h-B)/(1.-B));
@@ -147,10 +152,10 @@
         m = mix(m, texture(uM,vec2(.5+a/PI*.7,uv.y-.015)).x, .28);
         vec3 k = drink(m);
         float dep = L-h;
-        float cre = smoothstep(.034+wob,.012,dep-foam*.075)*(1.-foam*.25);
+        float cre = ramp(.034+wob,.012,dep-foam*.075)*(1.-foam*.25);
         vec3 crema = mix(vec3(.50,.285,.125),vec3(.72,.46,.235),fbm(vec2(a*14.,h*70.)));
         k = mix(k, crema, cre*.88);
-        float fo = smoothstep(.006,-.004,dep-foam*(.078+wob*1.5));
+        float fo = ramp(.006,-.004,dep-foam*(.078+wob*1.5));
         vec3 fc = vec3(.935,.875,.785)*(.90+.16*fbm(vec2(a*26.,h*120.+t*.05)));
         k = mix(k, fc, fo*step(.02,foam));
         float lam = .42+.78*pow(max(0.,n*-.50+nz*.80),1.25);
@@ -162,49 +167,49 @@
         g = mix(g,k,liq);
       }
       if(level>.01){
-        float rr = length(top), th = atan(top.y,top.x);
+        float rr = length(top), th = atan(top.y,top.x+1e-5);
         float sp = fbm(vec2(th*1.3+rr*3.2-t*.12, rr*4.5+t*.04)+fbm(top*2.6+t*.05)*1.6);
-        vec3 k = mix(vec3(.42,.225,.095),vec3(.74,.475,.250),smoothstep(.30,.68,sp));
-        float white = smoothstep(.62-.55*foam,.80-.42*foam,sp+foam*.22);
+        vec3 k = mix(vec3(.42,.225,.095),vec3(.74,.475,.250),ramp(.30,.68,sp));
+        float white = ramp(.62-.55*foam,.80-.42*foam,sp+foam*.22);
         vec3 fm = vec3(.955,.885,.780)*(.93+.10*fbm(top*vec2(34.,30.)));
-        fm = mix(fm, vec3(.80,.575,.350), smoothstep(.50,.74,sp)*.50);
-        k = mix(k, fm, white*smoothstep(0.,.25,foam));
+        fm = mix(fm, vec3(.80,.575,.350), ramp(.50,.74,sp)*.50);
+        k = mix(k, fm, white*ramp(0.,.25,foam));
         vec2 jd = vec2(s.x-sx,(s.y-L)/E); float jl = length(jd);
         k += vec3(.5,.4,.3)*jetOn*sin(jl*95.-t*17.)*exp(-jl*15.)*.55;
-        k *= mix(.80+.32*top.y, .93+.10*top.y, foam)+.16*(1.-.6*foam)*exp(-pow((top.x+.45)*2.5,2.));
-        k = mix(k,k*mix(.55,.86,foam),smoothstep(.86,1.,rr)*.7);
-        k += vec3(1.,.86,.68)*smoothstep(.955,.985,rr)*.26*step(top.y,0.);
+        k *= mix(.80+.32*top.y, .93+.10*top.y, foam)+.16*(1.-.6*foam)*exp(-sq((top.x+.45)*2.5));
+        k = mix(k,k*mix(.55,.86,foam),ramp(.86,1.,rr)*.7);
+        k += vec3(1.,.86,.68)*ramp(.955,.985,rr)*.26*step(top.y,0.);
         g = mix(g,k,surf*inn);
       }
       g = mix(g,sc,str);
 
       // Thick base: it gathers the light of the drink.
-      float bs = smoothstep(B+.004,B-.006,h);
+      float bs = ramp(B+.004,B-.006,h);
       float fac = abs(sin(ang*7.+.4));
-      vec3 bc = mix(vec3(.055,.040,.032), warm*.92, .20+.42*pow(fac,3.)*nz+.40*exp(-pow((h-.028)/.016,2.)));
-      bc += vec3(1.,.90,.78)*(.34*exp(-pow((h-B+.012)/.006,2.))+.24*exp(-pow((h-.012)/.007,2.)))*(.35+.65*fac);
+      vec3 bc = mix(vec3(.055,.040,.032), warm*.92, .20+.42*pow(fac,3.)*nz+.40*exp(-sq((h-.028)/.016)));
+      bc += vec3(1.,.90,.78)*(.34*exp(-sq((h-B+.012)/.006))+.24*exp(-sq((h-.012)/.007)))*(.35+.65*fac);
       g = mix(g,bc,bs*.92);
 
       // Facets on the lower half, and the shoulder above them.
       float fe = abs(fract(ang/PI*8.+.5)-.5);
-      float low = smoothstep(.405,.36,h)*smoothstep(B,B+.03,h);
-      g += vec3(1.,.93,.84)*low*(.13*smoothstep(.045,.0,fe)+.030*smoothstep(.5,.1,fe))*(.4+.6*nz);
-      g += vec3(1.,.90,.78)*exp(-pow((h-.430)/.013,2.))*(.10+.20*pow(max(0.,-n),2.)+.16*pow(max(0.,n),3.));
+      float low = ramp(.405,.36,h)*ramp(B,B+.03,h);
+      g += vec3(1.,.93,.84)*low*(.13*ramp(.045,.0,fe)+.030*ramp(.5,.1,fe))*(.4+.6*nz);
+      g += vec3(1.,.90,.78)*exp(-sq((h-.430)/.013))*(.10+.20*sq(max(0.,-n))+.16*pow(max(0.,n),3.));
 
       // Soft boxes and bright edges.
-      float win = smoothstep(.13,.20,h)*smoothstep(.985,.93,h)*(1.-.75*exp(-pow((h-.445)/.030,2.)));
-      g += vec3(1.,.96,.90)*win*.30*smoothstep(-.80,-.735,n)*smoothstep(-.565,-.625,n);
-      g += vec3(1.,.96,.90)*win*.09*smoothstep(-.52,-.505,n)*smoothstep(-.46,-.48,n);
-      g += vec3(1.,.78,.54)*win*.17*smoothstep(.80,.84,n)*smoothstep(.93,.88,n);
+      float win = ramp(.13,.20,h)*ramp(.985,.93,h)*(1.-.75*exp(-sq((h-.445)/.030)));
+      g += vec3(1.,.96,.90)*win*.30*ramp(-.80,-.735,n)*ramp(-.565,-.625,n);
+      g += vec3(1.,.96,.90)*win*.09*ramp(-.52,-.505,n)*ramp(-.46,-.48,n);
+      g += vec3(1.,.78,.54)*win*.17*ramp(.80,.84,n)*ramp(.93,.88,n);
       g += vec3(1.,.92,.82)*pow(abs(n),16.)*.34;
-      float edge = exp(-pow((ax-Ry+.0035)/.0030,2.))*side;
+      float edge = exp(-sq((ax-Ry+.0035)/.0030))*side;
       g += vec3(1.,.93,.84)*edge*.42;
 
       // Rim.
       float e1 = length(vec2(s.x/r1,(s.y-1.)/(E*r1))), e2 = length(vec2(s.x/(r1-.017),(s.y-1.)/(E*(r1-.017))));
-      float ring = smoothstep(1.02,.995,e1)*smoothstep(.985,1.01,e2);
+      float ring = ramp(1.02,.995,e1)*ramp(.985,1.01,e2);
       float ra = atan((s.y-1.)/E,s.x);
-      g += vec3(1.,.95,.88)*ring*(.20+.42*pow(.5+.5*cos(ra-2.5),5.)+.34*pow(.5+.5*cos(ra+.75),9.));
+      g += vec3(1.,.95,.88)*ring*(.20+.42*pow(max(0.,.5+.5*cos(ra-2.5)),5.)+.34*pow(max(0.,.5+.5*cos(ra+.75)),9.));
       c = mix(c,g,body);
     }
     c = mix(c,sc,str*(1.-body));
@@ -214,10 +219,10 @@
       float up = s.y-L;
       vec2 w = vec2(s.x*3.4+.55*sin(up*4.-t*.55)+look.x*.25, up*1.9-t*.21);
       float d = fbm(w+fbm(w*1.7+t*.06)*1.15);
-      c += vec3(.96,.90,.83)*pow(smoothstep(.44,.82,d),1.6)*.20*smoothstep(0.,.22,up)*smoothstep(1.05,.30,up)*exp(-s.x*s.x*9.);
+      c += vec3(.96,.90,.83)*pow(ramp(.44,.82,d),1.6)*.20*ramp(0.,.22,up)*ramp(1.05,.30,up)*exp(-s.x*s.x*9.);
     }
-    c *= mix(1.,smoothstep(0.,.16,v.y),.96);
-    c += vec3(.0196,.0157,.0118)*(1.-smoothstep(0.,.16,v.y));
+    c *= mix(1.,ramp(0.,.16,v.y),.96);
+    c += vec3(.0196,.0157,.0118)*(1.-ramp(0.,.16,v.y));
     c = pow(max(c,0.),vec3(.90));
     c += (hash(px+fract(t)*91.)-.5)/160.;
     o = vec4(c*fade+(1.-fade)*vec3(.0196,.0157,.0118),1.);

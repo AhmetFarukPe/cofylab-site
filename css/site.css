@@ -96,14 +96,14 @@ h1 i{display:inline-block;font-style:normal}
 .no-gl :is(.stir-hint,.layer-label){display:none}
 .touch{display:none}
 @media (hover:none){.touch{display:inline}.mouse{display:none}}
-.bean{position:absolute;width:var(--s);z-index:-1;left:var(--x);top:var(--y);rotate:var(--r);pointer-events:none;translate:0 calc(var(--drift,0)*1px);filter:drop-shadow(0 24px 24px rgba(0,0,0,.6)) blur(var(--b,0))}
+.bean{position:absolute;width:var(--s);z-index:-1;left:var(--x);top:var(--y);transform:rotate(var(--r));pointer-events:none;translate:0 calc(var(--drift,0)*1px);filter:drop-shadow(0 24px 24px rgba(0,0,0,.6)) blur(var(--b,0))}
 .b1{--s:74px;--x:49%;--y:17%;--r:38deg}
 .b2{--s:54px;--x:94%;--y:13%;--r:-24deg;--b:1px}
 .b3{--s:44px;--x:52%;--y:71%;--r:112deg;--b:1.5px}
 .b4{--s:200px;--x:34%;--y:89%;--r:64deg;--b:9px;z-index:1}
 .js .bean{animation:float 9s ease-in-out infinite alternate}
 .js .b2{animation-duration:12s}.js .b3{animation-duration:7.5s}.js .b4{animation-duration:14s}
-@keyframes float{to{rotate:calc(var(--r) + 26deg);margin-top:-18px}}
+@keyframes float{to{transform:translateY(-18px) rotate(calc(var(--r) + 26deg))}}
 .js h1 i{animation:up 1s var(--ease) both}
 .js h1 .ln:nth-child(2) i{animation-delay:.08s}.js h1 .ln:nth-child(3) i{animation-delay:.16s}.js h1 .ln:nth-child(4) i{animation-delay:.24s}
 @keyframes up{from{transform:translateY(112%) rotate(4deg)}}
@@ -512,6 +512,8 @@ dialog[open]::backdrop{animation:fade .4s}
   .glass-spot{margin:8px 36px 44px 0}
   .glass-spot .layer-label{font-size:14px;gap:7px}
   .stir-hint{bottom:-30px}
+  /* No live shadow or blur here: a phone redraws them on every frame, and can show the shadow without the bean. */
+  .bean{filter:none;will-change:transform}
   .b1{--x:80%;--y:51%;--s:52px}.b2{--x:4%;--y:74%;--s:40px}.b3{--x:88%;--y:88%}.b4{display:none}
   .story{height:560vh}
   .story-pin{--s:.96;--top:0px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:18px;align-items:start;padding-block:84px 0}
