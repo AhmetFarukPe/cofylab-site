@@ -12,7 +12,7 @@
   const VS = `#version 300 es
   in vec2 p; out vec2 v; void main(){ v = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
   const HEAD = `#version 300 es
-  precision highp float; precision highp sampler2D; in vec2 v; out vec4 o;
+  precision highp float; precision highp int; precision highp sampler2D; in vec2 v; out vec4 o;
   // Phone graphics chips differ where GLSL leaves the answer open: pow() of a
   // negative number and smoothstep() with its edges swapped can both come out
   // as "not a number", which shows as black specks. These two are exact.
@@ -39,6 +39,7 @@
     u += dt*.10*vec2(sin(v.y*7.+t*.31)*cos(v.x*5.-t*.23), .7*cos(v.x*6.3+t*.27)*sin(v.y*4.-t*.19));
     u *= 1. - .55*dt;
     float wall = ramp(0.,.05,v.x)*ramp(1.,.95,v.x)*ramp(0.,.05,v.y)*ramp(level+.01,level-.03,v.y);
+    if(!(dot(u,u)<1e4)) u = vec2(0.);
     o = vec4(clamp(u,-3.,3.)*wall,0.,1.);
   }`;
   const FS_DIV = HEAD + `
@@ -62,15 +63,17 @@
     m += dt*milk*7.*exp(-dot(d,d)/(jet.w*jet.w*.8));
     float want = .74*ramp(.12,.92,v.y/max(level,.01));
     m += (want-m)*settle*dt;
-    o = vec4(clamp(m,0.,1.),0.,0.,1.);
+    o = vec4(m>0. ? min(m,1.) : 0.,0.,0.,1.);
   }`;
 
   const FS_SHOW = HEAD + `
   uniform sampler2D uM; uniform vec2 res, base; uniform float H, t, level, foam, jetOn, jetMilk, jetX, dpr, fade;
   uniform vec2 look;
   const float E = .115, B = .105, PI = 3.14159265;
-  // Whole-number hash: the usual fract() one jumps at some cells and shows as blocks.
-  float hash(vec2 p){ uvec2 q = uvec2(ivec2(p)+32768)*uvec2(1597334673u,3812015801u); uint n = (q.x^q.y)*1597334673u; n ^= n>>15; return float(n&0xffffffu)/16777215.; }
+  // Random numbers come from a small ready-made table. Working them out here
+  // needs 32-bit whole numbers; a phone may use 16 and leave black specks.
+  uniform sampler2D uN;
+  float hash(vec2 p){ return texelFetch(uN, ivec2(p)&255, 0).x; }
   float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
     return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y); }
   float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*noise(p); p=p*2.03+17.1; a*=.5; } return s; }
@@ -268,6 +271,12 @@
     const vel = pair(VW, VH, gl.RG16F, gl.RG, gl.LINEAR), pre = pair(VW, VH, gl.R16F, gl.RED, gl.NEAREST);
     const div = target(VW, VH, gl.R16F, gl.RED, gl.NEAREST), milk = pair(MW, MH, gl.R16F, gl.RED, gl.LINEAR);
 
+    const noise = gl.createTexture(), grains = new Uint8Array(256 * 256);
+    for (let i = 0; i < grains.length; i++) grains[i] = Math.random() * 256;
+    gl.bindTexture(gl.TEXTURE_2D, noise);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, grains);
+    for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
+
     const pass = (prog, to, tex, set) => {
       gl.useProgram(prog.p);
       gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.fb : null);
@@ -339,7 +348,7 @@
       }); milk.swap();
       return s;
     };
-    const draw = (s, t, fade) => pass(P.show, null, { uM: milk.r }, (u) => {
+    const draw = (s, t, fade) => pass(P.show, null, { uM: milk.r, uN: { tex: noise } }, (u) => {
       gl.uniform2f(u.res, canvas.width, canvas.height); gl.uniform2f(u.base, ...base); gl.uniform1f(u.H, H); gl.uniform1f(u.t, t);
       gl.uniform1f(u.level, s.level); gl.uniform1f(u.foam, s.foam); gl.uniform1f(u.jetOn, s.jet); gl.uniform1f(u.jetMilk, s.milk); gl.uniform1f(u.jetX, s.x);
       gl.uniform1f(u.fade, fade); gl.uniform2f(u.look, ...look);
