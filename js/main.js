@@ -33,9 +33,6 @@
     d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
     d.addEventListener('close', () => { onClose?.(); onClose = null; });
   });
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-android]')) open($('android')); });
-  // The drink pages link here for the beta.
-  if (location.hash === '#android') open($('android'));
 
   const { secs } = window.cofyRecipes;
   const fillLater = (el) => { const v = el.querySelector('.dry'); if (v) requestAnimationFrame(() => requestAnimationFrame(() => v.classList.remove('dry'))); };
@@ -50,7 +47,7 @@
       ${d.params.length ? `<div class="nums">${d.params.map(([k, v]) => `<div><span>${esc(k.toLowerCase())}</span><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       ${d.steps.length ? `<div><h3>Steps</h3><ol class="steps">${d.steps.map((s) => `<li><b>${esc(s.t)}</b>${s.d ? `<p>${esc(s.d)}</p>` : ''}${s.s ? `<time>${secs(s.s)}</time>` : ''}</li>`).join('')}</ol></div>` : ''}
       ${d.mistake ? `<p class="note">${esc(d.mistake)}</p>` : ''}
-      <div class="acts"><a class="btn gold" href="${APP}">Make it in the app</a></div>
+      <div class="acts"><a class="btn gold" data-get href="${APP}">Make it in the app</a></div>
       ${String(d.id).startsWith('community-') ? `<p class="report"><a href="mailto:ahmetfarukpe@gmail.com?subject=${encodeURIComponent(`Report a Community recipe: ${d.name} (${d.id})`)}">Report this recipe</a></p>` : ''}`;
     open(sheet); fillLater(sheetIn);
   };
@@ -87,7 +84,7 @@
     return !t ? '' : d < 1 ? 'today' : d < 14 ? f.format(-d, 'day') : d < 60 ? f.format(-Math.round(d / 7), 'week') : f.format(-Math.round(d / 30), 'month');
   };
   let recipes = [], shown = 6, loaded = 0, busy = false;
-  const invite = `<a class="rcard glasspane invite" href="${APP}"><svg class="ghost" viewBox="-3 -1 62 76" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke-dasharray="4 4" d="M0 2L56 2L49.84 69Q49.84 72 46.84 72L9.16 72Q6.16 72 6.16 69Z"/><path d="M28 28V46M19 37H37"/></svg><b>Yours could be next</b><p>Build a drink layer by layer in the app, then share it.</p></a>`;
+  const invite = `<a class="rcard glasspane invite" data-get href="${APP}"><svg class="ghost" viewBox="-3 -1 62 76" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path stroke-dasharray="4 4" d="M0 2L56 2L49.84 69Q49.84 72 46.84 72L9.16 72Q6.16 72 6.16 69Z"/><path d="M28 28V46M19 37H37"/></svg><b>Yours could be next</b><p>Build a drink layer by layer in the app, then share it.</p></a>`;
   const card = (d, i) => `<button class="rcard glasspane" type="button" data-r="${i}" style="--c:${mixTone(d)}"><span class="stand dry">${vessel(d)}</span><span class="txt"><b>${esc(d.name)}</b><span class="meta">${esc(d.meta)}</span><span class="parts" aria-hidden="true">${d.layers.map((l) => `<i style="--f:${l.f};--k:${l.c}"></i>`).join('')}</span>${legend(d)}<span class="meta">${[d.bean && `With ${esc(d.bean)}`, d.likes ? `${d.likes} ${d.likes === 1 ? 'like' : 'likes'}` : '', d.at ? `shared ${ago(d.at)}` : ''].filter(Boolean).join(', ').replace(/^s/, 'S')}</span></span></button>`;
   const paint = () => {
     feed.innerHTML = recipes.slice(0, shown).map(card).join('') + invite;
@@ -133,7 +130,7 @@
       <p>${esc(b.story)}</p>
       ${b.guide ? '<div class="guide" id="g"></div>' : `<p>The animated step-by-step guide for the ${esc(b.name)} is part of CofyLab Plus.</p>`}
       <p class="note">${esc(b.mistake)}</p>
-      <div class="acts"><a class="btn gold" href="${APP}">Brew it in the app</a></div>`;
+      <div class="acts"><a class="btn gold" data-get href="${APP}">Brew it in the app</a></div>`;
     if (b.guide) runGuide($('g'), b.guide);
     open(sheet);
   };

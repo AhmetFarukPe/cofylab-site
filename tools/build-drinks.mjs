@@ -31,7 +31,7 @@ for (const x of drinks) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${esc(x.name)}: recipe, numbers and story · CofyLab</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="theme-color" content="#0b0907">
@@ -51,9 +51,10 @@ for (const x of drinks) {
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../css/site.css">
 <link rel="stylesheet" href="../css/drink.css">
+<script src="../js/store.js"></script>
 </head>
 <body class="solo">
-<header class="top band"><a class="logo" href="../" aria-label="CofyLab, front page">${logo}</a><a class="btn gold small" href="${APP}">Get the app</a></header>
+<header class="top band"><a class="logo" href="../" aria-label="CofyLab, front page">${logo}</a><a class="btn gold small" data-get href="${APP}">Get the app</a></header>
 <main class="band" id="main">
 ${pages[x.slug].replaceAll(glass, '../assets/glass/')}
 </main>

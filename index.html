@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://rrmcylmjkddpmrxdxmgj.supabase.co; base-uri 'none'; form-action 'none'">
 <title>CofyLab: dial in every shot, understand every cup</title>
-<meta name="description" content="CofyLab is the coffee app that shows you why a cup tastes the way it does, and what to change next. Guided brewing, a shot log, 25 recipes and real coffee science. Free on iPhone and iPad.">
+<meta name="description" content="CofyLab is the coffee app that shows you why a cup tastes the way it does, and what to change next. Guided brewing, a shot log, 25 recipes and real coffee science. Free on iPhone, iPad and Android.">
 <meta name="theme-color" content="#050403">
 <meta name="color-scheme" content="dark">
 <meta name="apple-itunes-app" content="app-id=6844527074">
@@ -23,16 +23,17 @@
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/Manrope-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=06f60e27">
+<link rel="stylesheet" href="css/site.css?v=0cddd346">
 <script src="js/boot.js?v=c1e99c8e"></script>
+<script src="js/store.js?v=caaea227"></script>
 <script src="js/data.js?v=a8583136" defer></script>
 <script src="js/glass.js?v=1871396d" defer></script>
-<script src="js/recipes.js?v=df71547d" defer></script>
+<script src="js/recipes.js?v=90bbab7e" defer></script>
 <script src="js/hero.js?v=7a491c5c" defer></script>
 <script src="js/pour.js?v=93c30c1c" defer></script>
 <script src="js/story.js?v=82a4b4f2" defer></script>
-<script src="js/main.js?v=cbc99a06" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"CofyLab","operatingSystem":"iOS, iPadOS","applicationCategory":"LifestyleApplication","description":"The coffee app that shows you why a cup tastes the way it does, and what to change next.","downloadUrl":"https://apps.apple.com/app/cofylab/id6844527074","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmet Faruk Pehlivan"}}</script>
+<script src="js/main.js?v=5913349a" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"CofyLab","operatingSystem":"iOS, iPadOS, Android","applicationCategory":"LifestyleApplication","description":"The coffee app that shows you why a cup tastes the way it does, and what to change next.","downloadUrl":["https://apps.apple.com/app/cofylab/id6844527074","https://play.google.com/store/apps/details?id=com.cofylab.app"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ahmet Faruk Pehlivan"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +50,7 @@
     <a href="#community">Community</a>
     <a href="#plus">Plus</a>
   </nav>
-  <a class="btn gold small" href="https://apps.apple.com/app/cofylab/id6844527074">Get the app</a>
+  <a class="btn gold small" data-get href="https://apps.apple.com/app/cofylab/id6844527074">Get the app</a>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </header>
 
@@ -67,10 +68,10 @@
       <h1><span class="ln"><i>Dial in</i></span> <span class="ln"><i>every shot.</i></span> <span class="ln"><i>Understand</i></span> <span class="ln"><i>every cup.</i></span></h1>
       <p>CofyLab shows you why a coffee tastes the way it does, and the one thing to change next.</p>
       <div class="acts">
-        <a class="btn gold" href="https://apps.apple.com/app/cofylab/id6844527074">Get it on the App Store</a>
-        <button class="btn glass" type="button" data-android>Join the Android beta</button>
+        <a class="btn gold ios" href="https://apps.apple.com/app/cofylab/id6844527074">Get it on the App Store</a>
+        <a class="btn glass play" href="https://play.google.com/store/apps/details?id=com.cofylab.app">Get it on Google Play</a>
       </div>
-      <small>Free on iPhone and iPad. No ads, no tracking.</small>
+      <small>Free on iPhone, iPad and Android. No ads, no tracking.</small>
     </div>
     <div class="glass-spot" aria-hidden="true">
       <div class="layer-label l3"><span>foam</span><b>5 mm</b></div>
@@ -271,7 +272,7 @@
   <div class="plus-copy rise">
     <h2 id="plus-h">Free to use. Plus when you want more.</h2>
     <p>CofyLab Plus is $4.99 a month in the US, with a <span style="white-space:nowrap">7-day</span> free trial. Prices and plans vary by country, so see the app for yours.</p>
-    <a class="btn gold" href="https://apps.apple.com/app/cofylab/id6844527074">Start free</a>
+    <a class="btn gold" data-get href="https://apps.apple.com/app/cofylab/id6844527074">Start free</a>
   </div>
   <div class="glasspane tablewrap rise">
     <table>
@@ -297,7 +298,7 @@
   <h2 id="faq-h" class="rise">Good questions.</h2>
   <div>
     <details><summary>Does CofyLab use AI?</summary><p>No. Shot Diagnosis and the next-shot fix are rules built from coffee science. They link your dose, yield, time, flow and taste to what is happening in the puck, and give you one change to make.</p></details>
-    <details><summary>Is there an Android version?</summary><p>Yes, in beta. Join the CofyLab Google Group first, then opt in on Google Play with the same Google account. <button class="link" type="button" data-android>See the two steps</button></p></details>
+    <details><summary>Is there an Android version?</summary><p>Yes. CofyLab is <a href="https://play.google.com/store/apps/details?id=com.cofylab.app">on Google Play</a>, free to download.</p></details>
     <details><summary>Do I have to join the Community?</summary><p>No. Guides, lessons, timers and your log all work on their own. If you do take part, an anonymous mode hides your name.</p></details>
     <details><summary>What happens to my data?</summary><p>Your shot log, coffees and settings stay on your phone. What you publish to the Community is stored on our server so others can see it, and public recipes may appear on this site without your name. There are no ads and no tracking. The <a href="https://ahmetfarukpe.github.io/brewlab-legal/privacy.html">Privacy Policy</a> has the details.</p></details>
   </div>
@@ -307,8 +308,8 @@
   <div class="end-mark" data-endmark aria-hidden="true"></div>
   <h2 id="end-h">Your next cup starts here.</h2>
   <div class="acts center">
-    <a class="btn gold" href="https://apps.apple.com/app/cofylab/id6844527074">Get it on the App Store</a>
-    <button class="btn glass" type="button" data-android>Join the Android beta</button>
+    <a class="btn gold ios" href="https://apps.apple.com/app/cofylab/id6844527074">Get it on the App Store</a>
+    <a class="btn glass play" href="https://play.google.com/store/apps/details?id=com.cofylab.app">Get it on Google Play</a>
   </div>
 </section>
 </main>
@@ -326,13 +327,5 @@
 </footer>
 
 <dialog id="sheet" aria-labelledby="sheet-h"><button class="x" type="button" aria-label="Close">×</button><div id="sheet-in"></div></dialog>
-
-<dialog id="android" aria-labelledby="and-h">
-  <button class="x" type="button" aria-label="Close">×</button>
-  <h2 id="and-h">Two steps to the Android beta</h2>
-  <p>Use the same Google account for both.</p>
-  <a class="step" href="https://groups.google.com/g/cofylab-beta" target="_blank" rel="noopener"><b>1</b><span>Join the Google Group<small>groups.google.com/g/cofylab-beta</small></span></a>
-  <a class="step" href="https://play.google.com/apps/testing/com.cofylab.app" target="_blank" rel="noopener"><b>2</b><span>Opt in on Google Play<small>play.google.com/apps/testing</small></span></a>
-</dialog>
 </body>
 </html>

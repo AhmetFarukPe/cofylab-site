@@ -126,7 +126,7 @@
   <div class="card"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON}"/></svg><p class="line">Shared with you</p><h1>${fav ? 'Favourites' : 'Coffee library'}</h1><p class="facts" id="count"></p><p class="names"></p></div></article>
 <section class="mix" hidden><div class="jar" aria-hidden="true"></div><div><h2></h2><p></p><dl></dl></div></section>
 <section class="whole"><div class="lhead"><h2>On the list</h2><div class="sift" role="group" aria-label="Show"></div></div><ul class="lgrid"></ul><div class="lfail" role="status"></div></section>
-<section class="own"><div class="shelf ghosts" aria-hidden="true">${GHOST}${GHOST}${GHOST}</div><h2>Make your own list in CofyLab</h2><div class="acts"><a class="btn gold" href="${esc(APP)}">Get it on the App Store</a><a class="btn glass" href="../../#android">Join the Android beta</a></div></section>`;
+<section class="own"><div class="shelf ghosts" aria-hidden="true">${GHOST}${GHOST}${GHOST}</div><h2>Make your own list in CofyLab</h2><div class="acts"><a class="btn gold ios" href="${esc(APP)}">Get it on the App Store</a><a class="btn glass play" href="https://play.google.com/store/apps/details?id=com.cofylab.app">Get it on Google Play</a></div></section>`;
   };
   // The lamp over the shelves follows the pointer.
   if (!still && matchMedia('(hover:hover)').matches) main.addEventListener('pointermove', (e) => {

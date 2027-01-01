@@ -64,7 +64,7 @@
     ${d.line ? `<p class="line">${esc(d.line)}</p>` : ''}
     <p class="facts">${[d.cold ? 'Cold' : 'Hot', d.ml ? `${d.ml} ml` : ''].filter(Boolean).join(' · ')}</p>
     <ul class="chips-in" aria-label="What is inside">${inside.map(([n, c]) => `<li style="--k:${c}">${esc(n)}</li>`).join('')}</ul>
-    <div class="acts"><a class="btn gold" href="${app}">Get it on the App Store</a><a class="btn glass" href="../#android">Join the Android beta</a></div>
+    <div class="acts"><a class="btn gold ios" href="${app}">Get it on the App Store</a><a class="btn glass play" href="https://play.google.com/store/apps/details?id=com.cofylab.app">Get it on Google Play</a></div>
   </div>
 </article>
 <div class="rest">
